@@ -1,5 +1,8 @@
 # homebridge-hm-homeseer
 
+## 1.0.28
+- Momentary button support: a device whose only control is labelled "Press", "Push" or "Trigger" (e.g. ESPHome button entities) now appears in HomeKit as a switch that sends the press once and turns itself back off after 1 second. Previously you had to turn it on and then off to fire it.
+
 ## 1.0.27
 - Fix silent command failures: every accessory's onSet handler now logs a proper error instead of failing silently when a HomeSeer command times out or fails
 - Fix startup device-sync race: the initial refreshDevices() call now retries with backoff until it succeeds before the one-time full sync, instead of possibly syncing zero devices if HomeSeer wasn't ready yet

@@ -1,7 +1,7 @@
 {
   "name": "homebridge-hm-homeseer",
   "displayName": "HM HomeSeer Plugin for Homebridge",
-  "version": "1.0.27",
+  "version": "1.0.28",
   "description": "HM HomeSeer Plugin for Homebridge — auto-discovery of HS4 devices, real-time updates via ASCII event stream, web UI for device selection",
   "main": "index.js",
   "repository": {

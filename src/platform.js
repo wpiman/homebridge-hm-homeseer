@@ -174,6 +174,8 @@ class HomeSeerNGPlatform {
         if (label.includes('arm') && label.includes('night') && cv.armNightValue == null) cv.armNightValue = p.ControlValue;
         if (label.includes('arm') && label.includes('max') && cv.armMaxValue == null) cv.armMaxValue = p.ControlValue;
         if (label.includes('arm') && label.includes('instant') && cv.armInstantValue == null) cv.armInstantValue = p.ControlValue;
+        // Momentary button (e.g. ESPHome "button" entities): single "Press" control
+        if ((label === 'press' || label === 'push' || label === 'trigger') && cv.pressValue == null) cv.pressValue = p.ControlValue;
       }
       if (cv.onValue == null && cv.offValue == null && cv.lockValue == null) {
         for (const p of pairs) {

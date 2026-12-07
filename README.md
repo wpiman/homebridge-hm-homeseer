@@ -109,6 +109,7 @@ Instead of assuming every switch is 0=off / 255=on, the plugin queries the HS4 `
 
 - **ControlUse enum** — On, Off, Dim, Lock, Unlock
 - **Label fallback** — "On", "Off", "Open", "Close", "Stop", "Lock", "Unlock"
+- **Momentary buttons** — a device with a single "Press" / "Push" / "Trigger" control becomes a HomeKit switch that fires once and resets to off after 1 second
 
 This means ESPHome devices (0/1), Z-Wave devices (0/255), Bond fans, MQTT devices, and anything else with non-standard values will work automatically.
 
@@ -156,10 +157,18 @@ The allowed override values depend on the device type:
 | `Garage` | `openValue`, `closeValue`, `stopValue` |
 | `lightbulb`, `lightbulb-nodim`, `outlet`, `irrigation` | `onValue`, `offValue` |
 | `lock` | `lockValue`, `unlockValue` |
+| `switch` | `onValue`, `offValue`, or `pressValue` alone for a momentary button |
 | `security` | `armStayValue`, `armAwayValue`, `armNightValue`, `disarmValue` |
 | `valve` | `openValue`, `closeValue` |
 
 ## Changelog
+
+### 1.0.28
+- Momentary button support for devices with a single "Press" control (e.g. ESPHome buttons)
+
+### 1.0.27
+- Fix silent command failures in onSet handlers
+- Fix startup device-sync race with retry/backoff
 
 ### 1.0.26
 - Fix HomeKit room/icon reset on plugin restart
